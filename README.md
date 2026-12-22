@@ -14,6 +14,8 @@ To remove it: `Uninstaller.bat`, as administrator.
 
 Windows 10/11 x64. Source: this repository (GPL-3.0). Includes OpenJOC (Apache-2.0).
 
+Thanks to Ledzioo ([his fork](https://github.com/Ledzioo/MPC-SpatialClock)) for the fixes to 5.1 / stereo TrueHD, E-AC-3 without Atmos (now decoded by FFmpeg) and the end of playback.
+
 Download: [latest release](https://github.com/DocCharky/MPC-SpatialClock/releases/latest). Renderer code: `src/filters/renderer/MpcAudioRenderer`; decoder: `src/ExtLib/thdatmos`.
 
 No support, sorry.

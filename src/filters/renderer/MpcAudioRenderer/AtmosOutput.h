@@ -35,6 +35,10 @@
 #include <vector>
 #include "SyncTools.h"
 
+struct AVCodecContext;
+struct AVFrame;
+struct AVPacket;
+
 // Diagnostic log: SpatialClock.log, next to the module (.ax).
 void AtmosLog(const wchar_t* fmt, ...);
 // Diagnostic log on/off (renderer option, off by default).
@@ -149,6 +153,15 @@ private:
 
 	Element m_State[16] = {};
 	bool    m_bHaveState = false;
+
+	// E-AC-3 without Atmos objects: FFmpeg decoder (one IEC 61937 burst in, frames out).
+	bool  FFOpen();
+	void  FFClose();
+	void  FFDecodeEac3(const BYTE* pData, long size, std::vector<std::unique_ptr<Frame>>& out);
+	AVCodecContext* m_pFFCtx = nullptr;
+	AVFrame*        m_pFFFrame = nullptr;
+	AVPacket*       m_pFFPkt = nullptr;
+	bool            m_bFFFailed = false;
 
 	void*          m_pDecoder = nullptr; // thdatmos context
 	REFERENCE_TIME m_rtNextDecoded = INVALID_TIME_VALUE; // anchor (segment start)
