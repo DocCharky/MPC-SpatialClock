@@ -1,5 +1,7 @@
 Audio renderer for MPC-BE (fork of MPC Audio Renderer): decodes TrueHD Atmos and E-AC-3 Atmos on the PC and sends them as objects through Windows Spatial Sound (Dolby Atmos for home theater), with ReClock-style audio sync to the display refresh.
 
+**v1.1** (with fixes from [Ledzioo's fork](https://github.com/Ledzioo/MPC-SpatialClock)): 5.1 and stereo TrueHD tracks without Atmos now play; E-AC-3 without Atmos is decoded by FFmpeg (the top octave was missing); playback no longer hangs at the end of a file.
+
 **Install**
 
 1. Unzip the folder somewhere permanent.
